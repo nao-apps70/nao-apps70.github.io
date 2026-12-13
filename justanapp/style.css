@@ -98,3 +98,7 @@ footer { margin: 120px 0 40px; display: flex; justify-content: space-between; fl
   .stickers img { width: 62px; height: 62px; border-radius: 15px; }
   .policy section { grid-template-columns: 1fr; }
 }
+
+/* スクロールで下から上がってくる */
+.rv { opacity: 0; transform: translateY(36px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+.rv.in { opacity: 1; transform: none; }
