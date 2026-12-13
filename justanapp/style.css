@@ -1,0 +1,100 @@
+/* Just an app? — 黒地と大きな文字だけ。飾りはアイコンそのもの */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: #000; color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  line-height: 1.7;
+}
+a { color: inherit; }
+.mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; letter-spacing: .08em; color: #8a8a8e; text-transform: uppercase; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; }
+
+/* 上のナビ */
+.top { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; }
+.top a { text-decoration: none; }
+.top nav a { margin-left: 18px; }
+.top nav a.on { color: #fff; border-bottom: 2px solid #fff; padding-bottom: 2px; }
+
+/* 大きな名前 */
+.title {
+  font-weight: 900; font-size: clamp(76px, 21vw, 210px); line-height: .84; letter-spacing: -.05em;
+  margin: 40px 0 0;
+}
+.title span { display: block; }
+/* 「?」はアプリの中と同じ白い3Dの文字の画像 */
+.title .qm {
+  height: .98em; width: auto; vertical-align: -.02em; margin-left: .03em;
+  transform: rotate(8deg);
+  filter: drop-shadow(0 .06em .1em rgba(0,0,0,.7));
+}
+.lead { margin: 30px 0 0; font-size: 18px; color: #c7c7cc; max-width: 30em; }
+.lead small { display: block; margin-top: 6px; }
+
+/* アイコンをステッカーのように散らす */
+.stickers { display: flex; flex-wrap: wrap; gap: 4px; margin: 64px 0 20px; padding: 0 6px; }
+.stickers img {
+  width: 76px; height: 76px; border-radius: 18px; margin: -4px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.7); transition: transform .25s;
+}
+.stickers img:nth-child(3n)   { transform: rotate(-7deg) translateY(6px); }
+.stickers img:nth-child(3n+1) { transform: rotate(5deg); }
+.stickers img:nth-child(4n+2) { transform: rotate(-2deg) translateY(-8px); }
+.stickers img:nth-child(5n)   { transform: rotate(9deg) translateY(4px); }
+.stickers img:hover { transform: rotate(0) scale(1.18); position: relative; z-index: 2; }
+
+/* 区切りの見出し */
+h2 { font-size: 13px; font-weight: 600; margin: 96px 0 14px; }
+h2 .mono { color: #fff; }
+
+/* ゲームの一覧 */
+ol.games { list-style: none; margin: 0; padding: 0; counter-reset: g; }
+ol.games li {
+  counter-increment: g; display: grid; grid-template-columns: 3.2em 1fr auto; align-items: baseline;
+  gap: 12px; padding: 14px 0; border-top: 1px solid #232325;
+}
+ol.games li:last-child { border-bottom: 1px solid #232325; }
+ol.games li::before { content: counter(g, decimal-leading-zero); font-family: ui-monospace, Menlo, monospace; color: #5c5c60; font-size: 13px; }
+ol.games b { font-size: clamp(26px, 5.4vw, 44px); font-weight: 900; letter-spacing: -.02em; transition: transform .2s; }
+ol.games li:hover b { transform: translateX(8px); }
+/* まだ無い次のゲーム */
+ol.games li.soon b { color: #000; -webkit-text-stroke: 1.5px #5c5c60; }
+ol.games li.soon span { color: #5c5c60; }
+ol.games span { color: #8a8a8e; font-size: 14px; text-align: right; }
+
+/* 白く抜いた課金の欄 */
+.premium { background: #fff; color: #000; border-radius: 28px; padding: 34px 30px; margin-top: 96px; position: relative; overflow: hidden; }
+.premium .mono { color: #6e6e73; }
+.premium p.big { font-size: clamp(30px, 6vw, 52px); font-weight: 900; letter-spacing: -.03em; line-height: 1.05; margin: 10px 0 18px; }
+.premium p { margin: 6px 0; max-width: 34em; }
+.premium .row { display: flex; gap: 8px; margin-top: 20px; flex-wrap: wrap; }
+.premium .row img { width: 50px; height: 50px; border-radius: 12px; }
+
+/* 質問 */
+.qa p { margin: 0; }
+.qa .q { font-weight: 800; font-size: 19px; margin-top: 30px; }
+.qa .q::before { content: "Q."; font-family: ui-monospace, Menlo, monospace; color: #5c5c60; margin-right: 10px; font-size: 14px; }
+.qa .a { color: #a1a1a6; margin-top: 4px; padding-left: 2.1em; }
+
+/* 連絡先 */
+.mail { display: inline-block; font-size: clamp(22px, 5vw, 46px); font-weight: 900; letter-spacing: -.02em; word-break: break-all; text-decoration: none; border-bottom: 4px solid #fff; line-height: 1.2; }
+.mail:hover { color: #000; background: #fff; }
+
+/* プライバシーポリシー */
+.policy section { display: grid; grid-template-columns: 4.2em 1fr; gap: 10px; padding: 22px 0; border-top: 1px solid #232325; }
+.policy section > .n { font-family: ui-monospace, Menlo, monospace; color: #5c5c60; font-size: 26px; line-height: 1.2; }
+.policy h3 { margin: 0 0 6px; font-size: 19px; font-weight: 800; }
+.policy p, .policy li { color: #b5b5ba; margin: 4px 0; }
+.policy ul { margin: 6px 0; padding-left: 1.2em; }
+.policy a { text-decoration: underline; }
+.en { color: #8a8a8e; font-size: 15px; }
+.en b { color: #d1d1d6; }
+
+footer { margin: 120px 0 40px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 560px) {
+  ol.games li { grid-template-columns: 2.4em 1fr; }
+  ol.games span { grid-column: 2; text-align: left; margin-top: -6px; }
+  .stickers img { width: 62px; height: 62px; border-radius: 15px; }
+  .policy section { grid-template-columns: 1fr; }
+}
